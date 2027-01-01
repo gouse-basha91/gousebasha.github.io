@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gouse Basha | Head of QA & AI-Enabled Quality Engineering Leader</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0a0d14',
+                            900: '#121826',
+                            800: '#1e293b',
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                        },
+                        indigo: {
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0d14;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        /* Subtle radial glow backgrounds */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(34, 211, 238, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.15);
+            transform: translateY(-2px);
+        }
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Active pipeline node pulse */
+        .pipeline-node-active {
+            border-color: #22d3ee !important;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(99, 102, 241, 0.18)) !important;
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-indigo-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute inset-0 bg-grid opacity-70"></div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-slate-800/60 bg-navy-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#overview" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center text-navy-950 font-mono font-bold text-sm shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        GB
+                    </div>
+                    <span class="font-mono font-semibold text-white tracking-tight text-sm sm:text-base">GB <span class="text-cyan-400">//</span> QA &amp; AI</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#pipeline" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors rounded-lg hover:bg-slate-800/40">Pipeline</a>
+                    <a href="#skills" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors rounded-lg hover:bg-slate-800/40">Skills</a>
+                    <a href="#projects" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors rounded-lg hover:bg-slate-800/40">Work</a>
+                    <a href="#ai-projects" class="px-3 py-2 text-sm text-cyan-300 hover:text-cyan-200 transition-colors rounded-lg bg-cyan-500/10 border border-cyan-500/20">AI Projects</a>
+                    <a href="#experience" class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors rounded-lg hover:bg-slate-800/40">Experience</a>
+                    <a href="#contact" class="ml-2 px-4 py-2 text-sm font-medium text-navy-950 bg-gradient-to-r from-cyan-400 to-indigo-400 rounded-lg hover:opacity-90 transition-opacity shadow-lg shadow-cyan-500/20">Get in Touch</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-navy-950/95 backdrop-blur-xl px-4 py-3 space-y-1">
+            <a href="#pipeline" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50">Pipeline</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50">Skills</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50">Work</a>
+            <a href="#ai-projects" class="mobile-link block px-3 py-2.5 rounded-lg text-cyan-300 hover:text-cyan-200 hover:bg-slate-800/50">AI Projects</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-cyan-400 hover:bg-slate-800/50">Experience</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-cyan-400 font-medium bg-cyan-500/10 border border-cyan-500/20 mt-2">Get in Touch</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-24 sm:pt-28">
+
+        <!-- 1. HERO SECTION -->
+        <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24">
+            <div class="max-w-4xl">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs sm:text-sm font-mono mb-6">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <span>Hyderabad, India &bull; Enterprise SaaS QA Leadership</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4 leading-[1.1]">
+                    Gouse <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">Basha</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-300 mb-6">
+                    Head of QA <span class="text-cyan-400 mx-1">|</span> AI-Enabled Quality Engineering Leader
+                </h2>
+
+                <!-- Tagline -->
+                <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed mb-8">
+                    Building 0-to-1 QA functions and autonomous LLM-driven quality pipelines across 150+ enterprise SaaS projects. Combining 10+ years of test strategy leadership with modern AI agent workflows.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-4 mb-14">
+                    <a href="#pipeline" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-navy-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:shadow-lg hover:shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                        <span>Explore Jira Pipeline</span>
+                    </a>
+                    <a href="#ai-projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-slate-200 glass-card hover:bg-slate-800/80 border border-slate-700 hover:border-cyan-500/40 transition-all">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-cyan-400"></i>
+                        <span>Personal AI Projects</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4 Animated Stat Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Stat 1 -->
+                <div class="glass-card glass-card-hover rounded-2xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    <i data-lucide="users" class="w-6 h-6 text-cyan-400 mb-3"></i>
+                    <div class="font-mono text-3xl sm:text-4xl font-bold text-white mb-1 flex items-baseline">
+                        <span class="stat-counter" data-target="10">0</span><span class="text-cyan-400">+</span>
+                    </div>
+                    <p class="text-sm text-slate-400 font-medium">QA Engineers Led</p>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="glass-card glass-card-hover rounded-2xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    <i data-lucide="layers" class="w-6 h-6 text-indigo-400 mb-3"></i>
+                    <div class="font-mono text-3xl sm:text-4xl font-bold text-white mb-1 flex items-baseline">
+                        <span class="stat-counter" data-target="150">0</span><span class="text-indigo-400">+</span>
+                    </div>
+                    <p class="text-sm text-slate-400 font-medium">Projects on One Framework</p>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="glass-card glass-card-hover rounded-2xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    <i data-lucide="code-2" class="w-6 h-6 text-cyan-400 mb-3"></i>
+                    <div class="font-mono text-3xl sm:text-4xl font-bold text-white mb-1 flex items-baseline">
+                        <span class="stat-counter" data-target="1060">0</span><span class="text-cyan-400">+</span>
+                    </div>
+                    <p class="text-sm text-slate-400 font-medium">Playwright BDD Scenarios</p>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="glass-card glass-card-hover rounded-2xl p-6 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                    <i data-lucide="check-circle-2" class="w-6 h-6 text-indigo-400 mb-3"></i>
+                    <div class="font-mono text-3xl sm:text-4xl font-bold text-white mb-1 flex items-baseline">
+                        <span class="stat-counter" data-target="14350">0</span><span class="text-indigo-400">+</span>
+                    </div>
+                    <p class="text-sm text-slate-400 font-medium">Test Cases in Zephyr Scale</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. END-TO-END AI QA PIPELINE -->
+        <section id="pipeline" class="py-16 sm:py-24 border-t border-slate-800/60 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20 mb-3">Flagship Architecture &bull; Jira Cloud RHC05</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">End-to-End LLM-Driven Jira QA Pipeline</h2>
+                    <p class="text-slate-400">
+                        An autonomous agentic workflow taking a Jira Story in workspace <span class="text-cyan-300 font-mono">RHC05</span> from MCP intake and requirement scoring to Zephyr Scale sync, Playwright TypeScript BDD automation, 5-class failure triage, and a GitHub PR—with strict <span class="text-cyan-300 font-medium">human-in-the-loop approval gates</span>. Click any stage below to inspect.
+                    </p>
+                </div>
+
+                <!-- Interactive Pipeline Diagram -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-8 items-center">
+                    <!-- Stage 0: Jira Story -->
+                    <button type="button" data-phase="story" class="pipeline-node text-left glass-card rounded-xl p-4 border border-slate-700/80 hover:border-cyan-400/60 transition-all relative group cursor-pointer pipeline-node-active">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-slate-400">STAGE 00</span>
+                            <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
+                        </div>
+                        <div class="font-semibold text-white text-base">Jira Story</div>
+                        <div class="text-xs text-slate-400 mt-1">MCP Intake &amp; Routing</div>
+                    </button>
+
+                    <!-- Stage 1: Design -->
+                    <button type="button" data-phase="design" class="pipeline-node text-left glass-card rounded-xl p-4 border border-slate-700/80 hover:border-cyan-400/60 transition-all relative group cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-slate-400">STAGE 01</span>
+                            <i data-lucide="sparkles" class="w-4 h-4 text-indigo-400"></i>
+                        </div>
+                        <div class="font-semibold text-white text-base">Design</div>
+                        <div class="text-xs text-slate-400 mt-1">Score &amp; Coverage Gate</div>
+                    </button>
+
+                    <!-- Stage 2: Accept -->
+                    <button type="button" data-phase="accept" class="pipeline-node text-left glass-card rounded-xl p-4 border border-slate-700/80 hover:border-cyan-400/60 transition-all relative group cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-slate-400">STAGE 02</span>
+                            <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
+                        </div>
+                        <div class="font-semibold text-white text-base">Accept</div>
+                        <div class="text-xs text-slate-400 mt-1">Zephyr Sync &amp; BDD</div>
+                    </button>
+
+                    <!-- Stage 3: Implement -->
+                    <button type="button" data-phase="implement" class="pipeline-node text-left glass-card rounded-xl p-4 border border-slate-700/80 hover:border-cyan-400/60 transition-all relative group cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-slate-400">STAGE 03</span>
+                            <i data-lucide="terminal" class="w-4 h-4 text-indigo-400"></i>
+                        </div>
+                        <div class="font-semibold text-white text-base">Implement</div>
+                        <div class="text-xs text-slate-400 mt-1">Playwright &amp; Standards</div>
+                    </button>
+
+                    <!-- Stage 4: GitHub PR -->
+                    <button type="button" data-phase="pr" class="pipeline-node text-left glass-card rounded-xl p-4 border border-slate-700/80 hover:border-cyan-400/60 transition-all relative group cursor-pointer">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-slate-400">STAGE 04</span>
+                            <i data-lucide="git-pull-request" class="w-4 h-4 text-cyan-400"></i>
+                        </div>
+                        <div class="font-semibold text-white text-base">GitHub PR</div>
+                        <div class="text-xs text-slate-400 mt-1">5-Class AI Triage</div>
+                    </button>
+                </div>
+
+                <!-- Dynamic Phase Inspector Panel -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 border border-cyan-500/20 relative overflow-hidden">
+                    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span id="phase-badge" class="font-mono text-xs px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">STAGE 00</span>
+                                <span id="phase-gate" class="font-mono text-xs px-2.5 py-1 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 flex items-center gap-1.5">
+                                    <i data-lucide="lock" class="w-3 h-3"></i> Jira MCP Trigger
+                                </span>
+                            </div>
+                            <h3 id="phase-title" class="text-2xl font-bold text-white mb-3">Jira Story Trigger &amp; Project Routing</h3>
+                            <p id="phase-desc" class="text-slate-300 leading-relaxed mb-5">
+                                Connects to Jira Cloud workspace RHC05 via the Jira MCP server, filtering active sprint stories in "In Progress" with label "Ready". Automatically maps stories via Design/Planning fields to the right product workspace and verifies required subtasks.
+                            </p>
+                            <ul id="phase-bullets" class="space-y-2.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i><span>Connects to Jira Cloud workspace <span class="font-mono text-cyan-300">RHC05</span> via Jira MCP server, filtering <span class="font-mono text-slate-200">In Progress</span> stories labeled <span class="font-mono text-cyan-300">Ready</span>.</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i><span>Routes stories via Design/Planning fields to Builder IHMS, Builder Standalone, Land Developer, or Land Developer Lite.</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i><span>Verifies and links required subtasks: <span class="font-mono text-indigo-300">QA TestCases:</span> and <span class="font-mono text-indigo-300">QA Testing:</span>.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Right Side Callout Box -->
+                        <div class="lg:w-80 bg-navy-900/90 border border-slate-800 rounded-xl p-5 shrink-0">
+                            <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-3">Approval Gate &amp; Output</div>
+                            <div id="phase-output" class="space-y-3 text-sm">
+                                <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/50">
+                                    <div class="text-xs text-cyan-400 font-mono mb-1">Human-in-the-Loop Gate</div>
+                                    <div class="text-slate-200 font-medium">Label: Ready + Subtask Check</div>
+                                </div>
+                                <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/50">
+                                    <div class="text-xs text-indigo-400 font-mono mb-1">Primary Outcome</div>
+                                    <div class="text-slate-200 font-medium">Routed to Product Workspace</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Architecture & Workflow Grid -->
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Card 1: Product Routing Matrix -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="p-2 rounded-lg bg-cyan-500/15 text-cyan-400 border border-cyan-500/25">
+                                <i data-lucide="git-branch" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Product Routing Matrix</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">Design/Planning fields dynamically route each Jira Story to its dedicated Zephyr folder &amp; GitHub Playwright repo.</p>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50 border border-slate-700/50 text-xs">
+                                <span class="font-semibold text-white">Builder IHMS</span>
+                                <span class="font-mono text-cyan-300">Zephyr &amp; GitHub Repo</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50 border border-slate-700/50 text-xs">
+                                <span class="font-semibold text-white">Builder Standalone</span>
+                                <span class="font-mono text-indigo-300">Zephyr &amp; GitHub Repo</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50 border border-slate-700/50 text-xs">
+                                <span class="font-semibold text-white">Land Developer</span>
+                                <span class="font-mono text-cyan-300">Zephyr &amp; GitHub Repo</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-800/50 border border-slate-700/50 text-xs">
+                                <span class="font-semibold text-white">Land Developer Lite</span>
+                                <span class="font-mono text-indigo-300">Zephyr &amp; GitHub Repo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Human-in-the-Loop Jira Labels -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="p-2 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/25">
+                                <i data-lucide="workflow" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">Jira Label State Machine</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">Explicit human-in-the-loop labels govern every AI transition and prevent uncontrolled automation loops.</p>
+                        <div class="space-y-3 font-mono text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Ready</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+                                <span class="text-slate-300 font-sans">Triggers Stage 0 &amp; 1 Design</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">QA_TestCases_Approved</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+                                <span class="text-slate-300 font-sans">Zephyr Sync</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">QA_TestCases_Rejected</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+                                <span class="text-slate-300 font-sans">Refinement Loop</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Ready_For_Testing</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+                                <span class="text-slate-300 font-sans">Playwright Run</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Tech Stack & AI Agents -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="p-2 rounded-lg bg-cyan-500/15 text-cyan-400 border border-cyan-500/25">
+                                <i data-lucide="cpu" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-white">AI Agents &amp; MCP Stack</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-4">Orchestrated multi-model ecosystem with persistent context graphs and direct Jira/GitHub integration.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-cyan-300">Cursor AI</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-indigo-300">Composer 2.5</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-cyan-300">Gemini 4 Hydrogen</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-indigo-300">OpenAI ChatGPT</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-cyan-300">Google Antigravity</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-xs font-mono text-indigo-300">GitHub Copilot</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-cyan-950/60 border border-cyan-500/30 text-xs font-mono text-cyan-200">Jira MCP Server</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-indigo-950/60 border border-indigo-500/30 text-xs font-mono text-indigo-200">Memory MCP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FEATURED INITIATIVES & IMPACT CARDS -->
+        <section id="projects" class="py-16 sm:py-24 border-t border-slate-800/60 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20 mb-3">Track Record</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Featured Initiatives & Impact</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Initiative 1 -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20">AI Automation</span>
+                                <span class="text-xs text-slate-400 font-mono">In Production</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">LLM-Driven QA Pipeline</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Designed and built an end-to-end AI agent workflow for the LotVue QA team using Cursor AI and Composer 2.5. Takes Jira Stories through Design, Zephyr Scale sync, Playwright BDD generation, failure triage, and GitHub PRs.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">Shared Across Teams</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-950/60 px-2.5 py-1 rounded">Azure DevOps CI/CD in progress</span>
+                        </div>
+                    </div>
+
+                    <!-- Initiative 2 -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded border border-indigo-500/20">Migration</span>
+                                <span class="text-xs text-slate-400 font-mono">4 Repositories</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Selenium to Playwright Migration</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Led the migration from legacy Selenium WebDriver (Java) to modern Playwright with TypeScript and Cucumber BDD across LotVue automation repositories—preserving critical business logic, reusable page objects, and coverage.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded">~1,060 Automated Scenarios</span>
+                            <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">TypeScript + BDD</span>
+                        </div>
+                    </div>
+
+                    <!-- Initiative 3 -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20">Traceability</span>
+                                <span class="text-xs text-slate-400 font-mono">Zephyr Scale</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Enterprise Test Case Migration</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Spearheaded the migration and organization of legacy manual test cases from Confluence and Excel spreadsheets into Zephyr Scale, dramatically improving test case structure, requirement traceability, and automation visibility.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded">~14,350 Test Cases</span>
+                            <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">Jira Cloud Integration</span>
+                        </div>
+                    </div>
+
+                    <!-- Initiative 4 -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded border border-indigo-500/20">Architecture</span>
+                                <span class="text-xs text-slate-400 font-mono">Enterprise Scale</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Standardized Multi-Project Framework</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Architected one unified Selenium, Java, and Cucumber automation framework featuring shared libraries, dynamic test data management, and distributed browser execution—standardized across the entire enterprise.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-950/60 px-2.5 py-1 rounded">150+ Projects Standardized</span>
+                            <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">Shared Core Libraries</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4B. PERSONAL AI PROJECTS & SIDE VENTURES -->
+        <section id="ai-projects" class="py-16 sm:py-24 border-t border-slate-800/60 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="inline-block font-mono text-xs uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20 mb-3">Built in Free Time with AI</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white">Personal AI Projects &amp; Side Ventures</h2>
+                        <p class="text-slate-400 mt-3 max-w-2xl">
+                            Hands-on AI products, custom agents, and creative ventures designed and shipped independently using modern LLM and agentic workflows.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Personal Project 1: MasalaMotion -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 to-indigo-500"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/25">AI Video &amp; Creative Venture</span>
+                                <span class="font-mono text-xs text-slate-400">Founder</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">MasalaMotion</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Founded an AI video production and creative advertising studio creating 3D animated promotional reels, comedy advertisements, multi-character storyboards, commercial scripts, and brand graphics for local businesses.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded">3D AI Reels</span>
+                            <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">Storyboards</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-950/60 px-2.5 py-1 rounded">Ad Scripts</span>
+                        </div>
+                    </div>
+
+                    <!-- Personal Project 2: Smart QA Copilot -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-400 to-cyan-400"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded border border-indigo-500/25">AI Build Days</span>
+                                <span class="font-mono text-xs text-slate-400">Custom AI Agent</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Smart QA Copilot</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Built a custom AI agent that converts business requirements directly into structured acceptance criteria, Gherkin BDD feature files, and Selenium/Playwright automation boilerplate.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-950/60 px-2.5 py-1 rounded">Gherkin BDD</span>
+                            <span class="text-xs font-mono text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded">Playwright</span>
+                            <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">Selenium</span>
+                        </div>
+                    </div>
+
+                    <!-- Personal Project 3: Rasoi My Kitchen -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 to-indigo-400"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/25">Full-Stack Web App</span>
+                                <span class="font-mono text-xs text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Beta Launch
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Rasoi My Kitchen</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Designed and launched the beta web application using AI-assisted development workflows, taking the concept from UX ideation to a live deployed web experience.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">AI-Assisted Dev</span>
+                            </div>
+                            <a href="https://rasoimykitchen.lovable.app" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1 transition-colors">
+                                <span>Visit App</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Personal Project 4: Confluence & Excel to Zephyr Migration Agent -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-400 to-cyan-500"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded border border-indigo-500/25">QA Automation Agent</span>
+                                <span class="font-mono text-xs text-slate-400">Deployed</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Confluence &amp; Excel to Zephyr Migration Agent</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Built and deployed a custom AI agent that automates migrating legacy manual test cases from Confluence and Excel spreadsheets into structured Zephyr Scale repositories.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded">Zephyr Scale</span>
+                            <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">Confluence</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-950/60 px-2.5 py-1 rounded">Excel Parsing</span>
+                        </div>
+                    </div>
+
+                    <!-- Personal Project 5: Autonomous QA Orchestration & Coverage Gate -->
+                    <div class="glass-card glass-card-hover rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden md:col-span-2 lg:col-span-2">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 via-indigo-400 to-cyan-400"></div>
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/25">R&amp;D Architecture</span>
+                                <span class="font-mono text-xs text-slate-400">End-to-End Orchestration</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Autonomous QA Orchestration &amp; Coverage Gate</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Designed an end-to-end AI QA workflow integrating Jira MCP, GitHub repository requirement-to-code coverage auditing, configurable pre-approval gates, Zephyr Scale sync, Playwright TypeScript BDD generation, and automated failure triage.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                            <span class="text-xs font-mono text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded">Jira MCP</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-950/60 px-2.5 py-1 rounded">Coverage Auditing</span>
+                            <span class="text-xs font-mono text-slate-300 bg-slate-800/70 px-2.5 py-1 rounded">Pre-Approval Gates</span>
+                            <span class="text-xs font-mono text-cyan-300 bg-cyan-950/60 px-2.5 py-1 rounded">Playwright TS BDD</span>
+                            <span class="text-xs font-mono text-indigo-300 bg-indigo-950/60 px-2.5 py-1 rounded">AI Failure Triage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EXPERIENCE & CREDENTIALS TIMELINE -->
+        <section id="experience" class="py-16 sm:py-24 border-t border-slate-800/60 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20 mb-3">Career Path</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Experience & Credentials</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Timeline Column (Left 2 cols) -->
+                    <div class="lg:col-span-2 space-y-6 relative before:absolute before:left-5 before:top-4 before:bottom-4 before:w-px before:bg-slate-800">
+                        <!-- Role 1 -->
+                        <div class="relative pl-14">
+                            <div class="absolute left-2.5 top-1.5 w-5 h-5 rounded-full bg-navy-950 border-2 border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.5)]"></div>
+                            <div class="glass-card rounded-2xl p-6">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <h3 class="text-xl font-bold text-white">Head of QA</h3>
+                                    <span class="font-mono text-xs text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20">Aug 2017 – Present</span>
+                                </div>
+                                <div class="text-sm font-medium text-indigo-300 mb-4">ECI Software Solutions Pvt Ltd &bull; Hyderabad</div>
+                                <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">&bull;</span><span>Joined as the sole tester, built the QA function from zero, and scaled it to a team of 10 QA engineers across products.</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">&bull;</span><span>Own test strategy, automation architecture, quality metrics, and release sign-off for LotVue (enterprise residential construction SaaS).</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">&bull;</span><span>Designed and deployed the flagship LLM-driven QA pipeline with Jira-label & email human-in-the-loop gates.</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-cyan-400 mt-1">&bull;</span><span>Perform hands-on testing of high-risk modules: inventory management, lot maps, mortgage calculations, and plan management.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Role 2 -->
+                        <div class="relative pl-14">
+                            <div class="absolute left-2.5 top-1.5 w-5 h-5 rounded-full bg-navy-950 border-2 border-indigo-400"></div>
+                            <div class="glass-card rounded-2xl p-6">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <h3 class="text-xl font-bold text-white">QA Consultant, Founding QA Engineer</h3>
+                                    <span class="font-mono text-xs text-slate-300 bg-slate-800/80 px-2.5 py-1 rounded-full border border-slate-700">Jan 2016 – Aug 2017</span>
+                                </div>
+                                <div class="text-sm font-medium text-indigo-300 mb-4">Lead IT India Pvt Ltd &bull; Hyderabad</div>
+                                <ul class="space-y-2 text-sm text-slate-300 leading-relaxed">
+                                    <li class="flex items-start gap-2"><span class="text-indigo-400 mt-1">&bull;</span><span>First and only QA in the organization; established testing practices and built the company's first automation framework.</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-indigo-400 mt-1">&bull;</span><span>Designed a modular Selenium WebDriver framework in Java and TestNG, embedding structured test design into Agile sprints.</span></li>
+                                    <li class="flex items-start gap-2"><span class="text-indigo-400 mt-1">&bull;</span><span>Tested UI, REST APIs, and relational data (SQL); led defect triage, UAT coordination, and release-readiness sign-off.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Credentials Column (Right 1 col) -->
+                    <div class="space-y-6">
+                        <!-- Certifications -->
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center gap-2.5 mb-4">
+                                <i data-lucide="badge-check" class="w-5 h-5 text-cyan-400"></i>
+                                <h3 class="text-lg font-bold text-white">Certifications</h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                                    <div class="text-sm font-semibold text-white">AI for Software Testing Specialist</div>
+                                    <div class="text-xs text-cyan-300 font-mono mt-1">Certified Professional</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                                    <div class="text-sm font-semibold text-white">Oracle Certified Associate</div>
+                                    <div class="text-xs text-indigo-300 font-mono mt-1">Java SE Programmer</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center gap-2.5 mb-4">
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-400"></i>
+                                <h3 class="text-lg font-bold text-white">Education</h3>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/50">
+                                <div class="text-sm font-semibold text-white">B.Tech, Electronics & Communication Engineering</div>
+                                <div class="text-xs text-slate-400 mt-1.5">A.M. Reddy Memorial College of Engineering and Technologies</div>
+                                <div class="text-xs text-indigo-300 font-mono mt-2">Class of 2013</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT FOOTER -->
+        <footer id="contact" class="py-16 sm:py-20 border-t border-slate-800/80 bg-navy-900/40 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto border border-cyan-500/20 relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-60 h-60 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <span class="inline-block font-mono text-xs uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20 mb-4">Let's Connect</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to Transform Your QA?</h2>
+                    <p class="text-slate-400 max-w-xl mx-auto mb-8">
+                        Whether you're scaling a 0-to-1 quality engineering team or deploying autonomous AI testing pipelines, I'd love to connect.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                        <!-- Copy Email Button -->
+                        <button type="button" id="copy-email-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-400 text-navy-950 font-semibold hover:opacity-90 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span id="email-text">gousebasha.shaik91@myyahoo.com</span>
+                        </button>
+
+                        <!-- Phone Link -->
+                        <a href="tel:+918500723305" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl glass-card border border-slate-700 hover:border-cyan-500/40 text-slate-200 font-mono text-sm transition-all">
+                            <i data-lucide="phone" class="w-4 h-4 text-cyan-400"></i>
+                            <span>+91 8500723305</span>
+                        </a>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2 text-sm text-slate-400">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-indigo-400"></i>
+                        <span>Hyderabad, India</span>
+                    </div>
+                </div>
+
+                <div class="mt-10 text-center text-xs text-slate-500 font-mono">
+                    &copy; 2027 Gouse Basha &bull; Head of QA & AI-Enabled Quality Engineering Leader
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-900 border border-cyan-500/40 text-cyan-300 shadow-2xl shadow-cyan-500/20 font-mono text-sm">
+        <i data-lucide="check-circle" class="w-4 h-4 text-cyan-400"></i>
+        <span>Email copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Animated Stat Counters
+        const counters = document.querySelectorAll('.stat-counter');
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    const duration = 1600;
+                    const stepTime = 20;
+                    const totalSteps = duration / stepTime;
+                    const increment = target / totalSteps;
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            entry.target.innerText = target.toLocaleString();
+                            clearInterval(timer);
+                        } else {
+                            entry.target.innerText = Math.floor(current).toLocaleString();
+                        }
+                    }, stepTime);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(r => revealObserver.observe(r));
+
+        // Interactive AI Pipeline Phase Data
+        const phaseData = {
+            story: {
+                badge: 'STAGE 00',
+                gate: 'Jira MCP Trigger',
+                title: 'Jira Story Trigger & Project Routing',
+                desc: 'Connects to Jira Cloud workspace RHC05 via the Jira MCP server, filtering active sprint stories in "In Progress" with label "Ready". Automatically maps stories via Design/Planning fields to the right product workspace and verifies required subtasks.',
+                bullets: [
+                    'Connects to Jira Cloud workspace RHC05 via Jira MCP server, filtering In Progress stories labeled Ready.',
+                    'Maps stories via Design/Planning fields to Builder IHMS, Builder Standalone, Land Developer, or Land Developer Lite.',
+                    'Verifies and links required subtasks: "QA TestCases:" and "QA Testing:".'
+                ],
+                gateLabel: 'Label: Ready + Subtask Check',
+                outcome: 'Routed to Product Workspace'
+            },
+            design: {
+                badge: 'STAGE 01',
+                gate: 'Pre-Approval Coverage Gate',
+                title: 'Design & Pre-Approval Gate',
+                desc: 'Performs requirement testability scoring, blocks weak requirements with clarification questions, and generates positive, negative, functional, and edge test scenarios with numbered cases, test data, and expected results.',
+                bullets: [
+                    'Configurable Pre-Approval Coverage Gate measures requirements & code-change diff coverage—not just test lines.',
+                    'Posts drafted test cases temporarily to the "QA TestCases:" subtask for transparent review.',
+                    'Triggers interactive email/Jira-label review loop: QA_TestCases_Approved vs QA_TestCases_Rejected.'
+                ],
+                gateLabel: 'QA_TestCases_Approved / Rejected',
+                outcome: 'Coverage-Gated Test Suite Draft'
+            },
+            accept: {
+                badge: 'STAGE 02',
+                gate: 'QA_TestCases_Approved',
+                title: 'Accept & Zephyr Scale Sync',
+                desc: 'Triggered by the QA_TestCases_Approved label. Automatically builds the 3-tier folder hierarchy in Zephyr Scale, deduplicates approved test cases, and generates Cucumber BDD Gherkin features from the existing step catalog.',
+                bullets: [
+                    'Automatically creates/checks 3-tier hierarchical folders in Zephyr Scale: Month & Year / Sprint / Story.',
+                    'Deduplicates approved cases and appends an Anti-Recursion AI Completion Signature to prevent infinite loops.',
+                    'Generates Cucumber BDD Gherkin features from the existing step catalog—reusing steps and flagging gaps.'
+                ],
+                gateLabel: 'Anti-Recursion AI Signature',
+                outcome: 'Zephyr Synced + BDD Feature Files'
+            },
+            implement: {
+                badge: 'STAGE 03',
+                gate: 'Strict Engineering Standards',
+                title: 'Implement & Playwright Execution',
+                desc: 'Product-routed Playwright + TypeScript BDD automation connected to GitHub repositories. Enforces strict locator, security, and observability standards while auto-labeling the story Ready_For_Testing upon completion.',
+                bullets: [
+                    'Uses accessible locators (getByRole/getByLabel/data-testid), zero waitForTimeout(), and zero hardcoded credentials.',
+                    'Enforces HTTP status checks before UI actions, Trace Viewer enabled by default, and Memory MCP knowledge graph for step reuse.',
+                    'Auto-labels story Ready_For_Testing upon BDD completion and executes the regression suite.'
+                ],
+                gateLabel: 'Auto-Label: Ready_For_Testing',
+                outcome: 'Executed Regression + Trace Logs'
+            },
+            pr: {
+                badge: 'STAGE 04',
+                gate: '5-Class Failure Triage',
+                title: 'GitHub PR, 5-Class Failure Triage & Execution Sync',
+                desc: 'Publishes test results to Zephyr Scale, opens a GitHub Pull Request, and runs an Automated 5-Class Failure Triage Agent with a Defect Fingerprint Cache to deduplicate Jira bugs and support one-click human confirmation.',
+                bullets: [
+                    'Classifies failures into: Application Bug, Script Defect, Flaky Test, Locator Drift, or Data/Environment Issue.',
+                    'Uses a Defect Fingerprint Cache to deduplicate Jira bugs and eliminate false-positive defect noise.',
+                    'Supports one-click human confirmation loop and creates Jira bug subtasks automatically.'
+                ],
+                gateLabel: 'One-Click Human Confirmation',
+                outcome: 'GitHub PR + Deduplicated Jira Bugs'
+            }
+        };
+
+        const pipelineNodes = document.querySelectorAll('.pipeline-node');
+        pipelineNodes.forEach(node => {
+            node.addEventListener('click', () => {
+                pipelineNodes.forEach(n => n.classList.remove('pipeline-node-active'));
+                node.classList.add('pipeline-node-active');
+
+                const key = node.getAttribute('data-phase');
+                const data = phaseData[key];
+                if (!data) return;
+
+                document.getElementById('phase-badge').textContent = data.badge;
+                document.getElementById('phase-gate').innerHTML = `<i data-lucide="lock" class="w-3 h-3"></i> ${data.gate}`;
+                document.getElementById('phase-title').textContent = data.title;
+                document.getElementById('phase-desc').textContent = data.desc;
+
+                const bulletsEl = document.getElementById('phase-bullets');
+                bulletsEl.innerHTML = data.bullets.map(b =>
+                    `<li class="flex items-start gap-2.5"><i data-lucide="check-circle" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i><span>${b}</span></li>`
+                ).join('');
+
+                document.getElementById('phase-output').innerHTML = `
+                    <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/50">
+                        <div class="text-xs text-cyan-400 font-mono mb-1">Human-in-the-Loop Gate</div>
+                        <div class="text-slate-200 font-medium">${data.gateLabel}</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-800/60 border border-slate-700/50">
+                        <div class="text-xs text-indigo-400 font-mono mb-1">Primary Outcome</div>
+                        <div class="text-slate-200 font-medium">${data.outcome}</div>
+                    </div>
+                `;
+                lucide.createIcons();
+            });
+        });
+
+        // Skills Filter Tabs
+        const skillTabs = document.querySelectorAll('.skill-tab');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        skillTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update tab active styles
+                skillTabs.forEach(t => {
+                    t.classList.remove('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+                    t.classList.add('text-slate-400', 'bg-slate-800/40', 'border-slate-700/50');
+                });
+                tab.classList.add('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+                tab.classList.remove('text-slate-400', 'bg-slate-800/40', 'border-slate-700/50');
+
+                const filter = tab.getAttribute('data-filter');
+                skillCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Copy Email to Clipboard + Toast
+        const copyBtn = document.getElementById('copy-email-btn');
+        const toast = document.getElementById('toast');
+        copyBtn.addEventListener('click', () => {
+            const email = 'gousebasha.shaik91@myyahoo.com';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                }, 2800);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        });
+    </script>
+</body>
+</html>
